@@ -22,21 +22,42 @@ app.mount('/media', StaticFiles(directory="media"), name="media")
 templates = Jinja2Templates(directory="templates")
 
 
-
-
-@app.get("/", include_in_schema=False, name="home")
+# Home rooute or the home end point including the dataabse
+@app.get("/", include_in_schema=False, name="Home")
 @app.get("/posts", include_in_schema=False, name="posts")
-def home(request: Request):
-    return templates.TemplateResponse(request,"home.html",{"posts": posts, "title": "Home"})
+def home(request: Request, db: Annotated[Session, Depends(get_db)]):
+    result = db.execute(select(models.Post))
+    return templates.TemplateResponse(request, "home.html", {"posts": posts, "title": "Home"})
 
 
+# end point for Post Page route
 @app.get("/posts/{post_id}", include_in_schema=False)
-def post_page(request: Request, post_id: int):
-    for post in posts:
-        if post.get("id") == post_id:
-            title = post["title"][:50]
-            return templates.TemplateResponse(request,"post.html",{"post": post, "title": title})
-    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Post not found")
+def post_page(request: Request, post_id: int, db: Annotated[Session, Depends(get_db)]):
+    result = db.execute(select(models.Post).where(models.Post.id == post_id))
+    post = result.scalars().first()
+    if post:
+        title = post.title[:50]
+        return templates.TemplateResponse(request, "post.html", {"posts": post, "title": title})
+    
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Post Not Found")
+
+
+# user post page
+@app.get("/users/{user_id}/posts", include_in_schema=False, name="user_posts")
+async def user_posts_page(request: Request, user_id: int, db: Annotated[Session, Depends(get_db)]):
+    result = db.execute(select(models.User).where(models.User.id == user_id))
+    user = result.scalars().first()
+    if not user:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not Found")
+    
+    result = db.execute(select(models.Post).where(models.Post.user.id == user_id))
+    posts = result.scalars().all()
+    return templates.TemplateResponse(
+        request, 
+        "user_post.html", 
+        {"posts": posts, "user": user, "title": f"{user.username}'s Posts"})
+    
+    
 
 # end point for creating a user
 @app.post("/api/users", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
@@ -56,7 +77,45 @@ def create_user(user: UserCreate, db: Annotated[Session, Depends(get_db)]):
     
     if existing_email:
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Email already exists")
+        
+    new_user = models.User(
+        username=user.username,
+        email =user.email
+    )
+    db.add(new_user)
+    db.commit()
+    db.refresh(new_user)
     
+    return new_user
+    
+
+
+@app.get("/api/users/{user_id}", response_model=UserResponse)
+def get_post(user_id: int, db: Annotated[Session, Depends(get_db)]): 
+    result = db.execute(select(models.User).where(models.User.id == user_id))
+    user = result.scalars().first()
+    
+    if user:
+        return user
+    
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User Not Found")
+
+# get_user_posts or get 
+@app.get("/api/users/{user_id}/posts", response_model=list[PostResponse])
+async def get_user_post(user_id: int, db:Annotated[Session, Depends(get_db)]):
+    result = db.execute(select(models.User).where(models.User.id == user_id))
+    user = result.scalars().first()
+    if not user:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User Not Found")
+    
+    result = db.execute(select(models.Post).where(models.Post.user_id == user_id))
+    posts = result.scalars()
+    return posts
+    
+    
+
+
+
 
 @app.get("/api/posts", response_model=list[PostResponse])
 def get_posts():
