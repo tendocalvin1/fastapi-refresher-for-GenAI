@@ -4,35 +4,24 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.exceptions import HTTPException as StarletteHTTPException
-from .schemas import PostCreate, PostResponse
+from .schemas import PostCreate, PostResponse, UserResponse, UserCreate
 from typing import Annotated
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from .models import User, Post
-from .database import Base, create_engine, get_db
+from .database import Base, engine, get_db
+
+# Tells SQLAlchemy to create the database tables defined by your models if they don't already exist.
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI()
 
 app.mount("/static", StaticFiles(directory="static"), name="static")
+app.mount('/media', StaticFiles(directory="media"), name="media")
 
 templates = Jinja2Templates(directory="templates")
 
-posts: list[dict] = [
-    {
-        "id": 1,
-        "author": "Tendo calvin",
-        "title": "FastAPI is easy and used for Machine Learning Models",
-        "content": "This framework is really easy to use and super fast.",
-        "date_posted": "December 30, 2025",
-    },
-    {
-        "id": 2,
-        "author": "Santan Dave",
-        "title": "Python is Great for Machine Learning and Artificial Intelligence",
-        "content": "The goal is to create a business around my work as a software engineer",
-        "date_posted": "December 30, 2025",
-    },
-]
+
 
 
 @app.get("/", include_in_schema=False, name="home")
@@ -49,6 +38,25 @@ def post_page(request: Request, post_id: int):
             return templates.TemplateResponse(request,"post.html",{"post": post, "title": title})
     raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Post not found")
 
+# end point for creating a user
+@app.post("/api/users", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
+
+def create_user(user: UserCreate, db: Annotated[Session, Depends(get_db)]):
+    result = db.execute(select(models.User).where(models.User.username == user.username))
+
+    existing_user = result.scalars().first()
+    
+    if existing_user:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Username already exists")
+    
+    
+    result = db.execute(select(models.User).where(models.User.email == user.email))
+    
+    existing_email = result.scalars().first()
+    
+    if existing_email:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Email already exists")
+    
 
 @app.get("/api/posts", response_model=list[PostResponse])
 def get_posts():
