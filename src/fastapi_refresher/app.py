@@ -9,6 +9,7 @@ from typing import Annotated
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from .models import User, Post
+from fastapi_refresher import models
 from .database import Base, engine, get_db
 
 # Tells SQLAlchemy to create the database tables defined by your models if they don't already exist.
@@ -27,7 +28,7 @@ templates = Jinja2Templates(directory="templates")
 @app.get("/posts", include_in_schema=False, name="posts")
 def home(request: Request, db: Annotated[Session, Depends(get_db)]):
     result = db.execute(select(models.Post))
-    return templates.TemplateResponse(request, "home.html", {"posts": posts, "title": "Home"})
+    return templates.TemplateResponse(request, "home.html", {"posts": 'posts', "title": "Home"})
 
 
 # end point for Post Page route
