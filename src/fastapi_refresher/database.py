@@ -1,22 +1,23 @@
-from sqlalchemy import create_engine
+#from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-SQLALCHEMY_DATABASE_URL = "sqlite:///./blog.db"
+SQLALCHEMY_DATABASE_URL = "sqlite+aiosqlite:///./blog.db"
 
 
 # connection to the database
-engine = create_engine(
+engine = create_async_engine(
     SQLALCHEMY_DATABASE_URL,
     connect_args={"check_same_thread": False}, 
 )
 
 # This is used for creating database sessions
 # a session is like a transaction with the database
-sessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+AsyncsessionLocal = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
 
 class Base(DeclarativeBase):
     pass
 
-def get_db():
-    with sessionLocal() as db:
-        yield db
+async def get_db():
+    async with AsyncsessionLocal() as session:
+        yield session
