@@ -28,7 +28,8 @@ templates = Jinja2Templates(directory="templates")
 @app.get("/posts", include_in_schema=False, name="posts")
 def home(request: Request, db: Annotated[Session, Depends(get_db)]):
     result = db.execute(select(models.Post))
-    return templates.TemplateResponse(request, "home.html", {"posts": 'posts', "title": "Home"})
+    posts = result.scalars().all()
+    return templates.TemplateResponse(request,"home.html",{"posts": posts, "title": "Home"})
 
 
 # end point for Post Page route
@@ -90,7 +91,7 @@ def create_user(user: UserCreate, db: Annotated[Session, Depends(get_db)]):
     return new_user
     
 
-
+# Get User 
 @app.get("/api/users/{user_id}", response_model=UserResponse)
 def get_post(user_id: int, db: Annotated[Session, Depends(get_db)]): 
     result = db.execute(select(models.User).where(models.User.id == user_id))
