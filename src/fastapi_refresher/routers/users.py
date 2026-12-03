@@ -7,14 +7,14 @@ from sqlalchemy.orm import selectinload
 
 from fastapi_refresher import models
 from fastapi_refresher.database import get_db
-from fastapi_refresher.schemas import PostUpdate, PostResponse, UserCreate, UserResponse, UserUpdate, PostCreate
+from fastapi_refresher.schemas import PostUpdate, PostResponse, UserCreate,UserUpdate, PostCreate, UserResponse
 
 router = APIRouter(prefix="/api/users", tags=["Users"])
 
 
 @router.post(
     "",
-    response_model=UserResponse,
+    response_model=UserCreate,
     status_code=status.HTTP_201_CREATED,
 )
 async def create_user(user: UserCreate, db: Annotated[AsyncSession, Depends(get_db)]):
