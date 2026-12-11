@@ -3,7 +3,7 @@ from datetime import UTC, datetime, timedelta
 import jwt
 from fastapi.security import OAuth2PasswordBearer
 from pwdlib import PasswordHash
-from config import settings
+from fastapi_refresher.config import settings
 
 password_hash = PasswordHash.recommended()
 
