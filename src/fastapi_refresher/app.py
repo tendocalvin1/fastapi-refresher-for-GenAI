@@ -63,7 +63,7 @@ from .routers import posts
 from .schemas import (
     PostCreate,
     PostResponse,
-    UserResponse,
+    Token,
     UserCreate,
     PostUpdate,
     UserUpdate,

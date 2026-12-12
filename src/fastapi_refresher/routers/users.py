@@ -14,11 +14,11 @@ from fastapi_refresher.config import settings
 from fastapi_refresher.database import get_db
 from fastapi_refresher.schemas import (
     PostUpdate, 
+    Token,
     PostResponse, 
     UserCreate,
     UserUpdate, 
-    PostCreate, 
-    UserResponse, 
+    PostCreate,  
     UserPrivate, 
     UserPublic)
 
