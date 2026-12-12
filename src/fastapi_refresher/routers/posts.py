@@ -7,7 +7,7 @@ from sqlalchemy.orm import selectinload
 
 from fastapi_refresher import models
 from fastapi_refresher.database import get_db
-from fastapi_refresher.schemas import PostUpdate, PostResponse, UserCreate, UserResponse, UserUpdate, PostCreate
+from fastapi_refresher.schemas import PostUpdate, PostResponse, UserCreate, Token, UserUpdate, PostCreate
 
 
 router = APIRouter(prefix="/api/posts", tags=["Posts"])
