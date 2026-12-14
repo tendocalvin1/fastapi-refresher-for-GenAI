@@ -120,12 +120,13 @@ app.mount("/media", StaticFiles(directory="media"), name="media")
 templates = Jinja2Templates(directory="templates")
 
 # routers we have created 
-app.include_router(users.router, prefix="/api/users", tags=["users"])
-app.include_router(posts.router, prefix="/api/posts", tags=["posts"])
+# app.include_router(users.router, prefix="/api/users", tags=["users"])
+app.include_router(posts.router, prefix="/api")
+app.include_router(users.router, prefix="/api")
 
-# Register user-related endpoints and post-related endpoints
-app.include_router(posts.router)
-app.include_router(users.router) 
+# # Register user-related endpoints and post-related endpoints
+# app.include_router(posts.router)
+# app.include_router(users.router) 
 
 
 @app.get("/", include_in_schema=False, name="home")
