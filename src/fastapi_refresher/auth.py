@@ -34,7 +34,7 @@ def create_access_token(data: dict, expires_delta: timedelta | None = None) -> s
         algorithm=settings.algorithm
     )
 
-    return jwt
+    return encoded_jwt
 
 
 ## verify access token
@@ -44,7 +44,7 @@ def verify_access_token(token:str) -> str | None:
         payload = jwt.decode(
             token, 
             settings.secret_key.get_secret_value(),
-            algorithms=[settings.algorithms],
+            algorithms=[settings.algorithm],
             options={"require": ["exp", "sub"]}
         )
         

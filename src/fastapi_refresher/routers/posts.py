@@ -130,3 +130,5 @@ async def delete_post(post_id: int, db: Annotated[AsyncSession, Depends(get_db)]
 
     await db.delete(post)
     await db.commit()
+    
+    

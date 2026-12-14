@@ -91,3 +91,8 @@ desktop.ini
 # =========================
 site/
 docs/_build/
+
+
+#   "username": "CoreyMs",
+#   "email": "CoreyMSchafer@gmail.com",
+#   "password": "TestPassword1!"
