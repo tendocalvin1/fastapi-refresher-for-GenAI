@@ -10,7 +10,7 @@ from fastapi_refresher.database import get_db
 from fastapi_refresher.schemas import PostUpdate, PostResponse, UserCreate, Token, UserUpdate, PostCreate
 
 
-router = APIRouter(prefix="/api/posts", tags=["Posts"])
+router = APIRouter(prefix="/posts", tags=["Posts"])
 
 
 @router.get("", response_model=list[PostResponse])

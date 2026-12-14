@@ -7,7 +7,12 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
-from fastapi_refresher.auth import create_access_token, hash_password, verify_password, verify_access_token, oauth2_scheme
+from fastapi_refresher.auth import (
+    create_access_token, 
+    hash_password, 
+    verify_password, 
+    verify_access_token, 
+    oauth2_scheme)
 
 from fastapi_refresher import models
 from fastapi_refresher.config import settings
@@ -22,14 +27,9 @@ from fastapi_refresher.schemas import (
     UserPrivate, 
     UserPublic)
 
-from fastapi_refresher.auth import (
-    create_access_token, 
-    hash_password, 
-    oauth2_scheme, 
-    verify_access_token, 
-    verify_password)
 
-router = APIRouter(prefix="/api/users", tags=["Users"])
+
+router = APIRouter(prefix="/users", tags=["Users"])
 
 # creating a user
 @router.post(
