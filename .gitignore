@@ -98,3 +98,10 @@ docs/_build/
 #   "email": "corey@gmail.com",
 #   "password": "testpassword1"
 # 
+
+
+# 
+#   "username": "TestUser",
+#   "email": "TestUser@gmail.com",
+#   "password": "testpassword1!"
+# 
