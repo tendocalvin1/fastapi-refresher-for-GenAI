@@ -93,6 +93,8 @@ site/
 docs/_build/
 
 
+# 
 #   "username": "CoreyMs",
-#   "email": "CoreyMSchafer@gmail.com",
-#   "password": "TestPassword1!"
+#   "email": "corey@gmail.com",
+#   "password": "testpassword1"
+# 
