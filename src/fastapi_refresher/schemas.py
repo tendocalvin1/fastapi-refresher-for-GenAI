@@ -1,4 +1,5 @@
 from datetime import datetime
+
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 
@@ -13,6 +14,7 @@ class UserCreate(UserBase):
 
 class UserPublic(BaseModel):
     model_config = ConfigDict(from_attributes=True)
+
     id: int
     username: str
     image_file: str | None
@@ -26,7 +28,6 @@ class UserPrivate(UserPublic):
 class UserUpdate(BaseModel):
     username: str | None = Field(default=None, min_length=1, max_length=50)
     email: EmailStr | None = Field(default=None, max_length=120)
-    
 
 
 class Token(BaseModel):
@@ -55,12 +56,25 @@ class PostResponse(PostBase):
     user_id: int
     date_posted: datetime
     author: UserPublic
-    
 
-# Paginated Post Response Schema
+
 class PaginatedPostResponse(BaseModel):
     posts: list[PostResponse]
-    total : int
-    skip : int
+    total: int
+    skip: int
     limit: int
-    has_more : bool
+    has_more: bool
+
+
+class ForgotPasswordRequest(BaseModel):
+    email: EmailStr = Field(max_length=120)
+
+
+class ResetPasswordRequest(BaseModel):
+    token: str
+    new_password: str = Field(min_length=8)
+
+
+class ChangePasswordRequest(BaseModel):
+    current_password: str
+    new_password: str = Field(min_length=8)

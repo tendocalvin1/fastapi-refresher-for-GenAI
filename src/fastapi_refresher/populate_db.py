@@ -6,7 +6,7 @@ import httpx
 from sqlalchemy import delete, select, update
 
 import fastapi_refresher.models
-from fastapi_refresher.database import AsyncSessionLocal, engine
+from fastapi_refresher.database import AsyncsessionLocal, engine
 from fastapi_refresher.image_utils import PROFILE_PICS_DIR
 from fastapi_refresher.app import app
 
