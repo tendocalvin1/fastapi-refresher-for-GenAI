@@ -2,14 +2,12 @@
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-SQLALCHEMY_DATABASE_URL = "sqlite+aiosqlite:///./blog.db"
+from fastapi_refresher.config import settings
+
 
 
 # connection to the database
-engine = create_async_engine(
-    SQLALCHEMY_DATABASE_URL,
-    connect_args={"check_same_thread": False}, 
-)
+engine = create_async_engine(settings.database_url)
 
 # This is used for creating database sessions
 # a session is like a transaction with the database

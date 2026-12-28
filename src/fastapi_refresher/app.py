@@ -98,7 +98,7 @@ from fastapi_refresher import models
 # Base contains registered database models.
 # engine manages database connections.
 # get_db provides a database session to each request.
-from .database import Base, engine, get_db
+from .database import engine, get_db
 
 from fastapi_refresher.config import settings
 
@@ -107,9 +107,7 @@ from fastapi_refresher.config import settings
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    # Startup
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
+    
     yield
     # Shutdown
     await engine.dispose()
