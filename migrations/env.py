@@ -8,7 +8,8 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from alembic import context
 
-from fastapi_refresher.database import Base, SQLALCHEMY_DATABASE_URL
+from fastapi_refresher.config import settings
+from fastapi_refresher.database import Base
 from fastapi_refresher import models
 
 
@@ -16,10 +17,7 @@ from fastapi_refresher import models
 alembic_config = context.config
 
 # Set the database URL
-alembic_config.set_main_option(
-    "sqlalchemy.url",
-    SQLALCHEMY_DATABASE_URL
-)
+alembic_config.set_main_option("sqlalchemy.url", settings.database_url)
 
 # Configure logging
 if alembic_config.config_file_name is not None:
