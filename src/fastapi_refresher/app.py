@@ -107,7 +107,6 @@ from fastapi_refresher.config import settings
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    
     yield
     # Shutdown
     await engine.dispose()

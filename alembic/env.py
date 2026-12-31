@@ -6,7 +6,7 @@ from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from alembic import context
-
+ 
 import fastapi_refresher.models
 from fastapi_refresher.config import settings
 from fastapi_refresher.database import Base
