@@ -17,7 +17,7 @@ from fastapi_refresher import models
 alembic_config = context.config
 
 # Set the database URL
-alembic_config.set_main_option("sqlalchemy.url", settings.database_url)
+alembic_config.set_main_option("sqlalchemy.url", settings.database_url.replace("%", "%%"))
 
 # Configure logging
 if alembic_config.config_file_name is not None:
